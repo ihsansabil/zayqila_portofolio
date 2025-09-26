@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Zayqila Febrianti</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    #bgCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      background: radial-gradient(circle at top left, #1e293b, #0f172a);
+    }
+    @keyframes progress { from { width: 0; } }
+  </style>
+</head>
+<body class="text-white font-sans">
+
+  <!-- Background Partikel -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Navbar -->
+  <header class="fixed w-full glass z-50">
+    <nav class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-extrabold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Portofolio</h1>
+      <!-- Desktop Menu -->
+      <ul id="desktopMenu" class="hidden md:flex space-x-8 font-medium">
+        <li><a href="#home" class="hover:text-blue-400 transition">Beranda</a></li>
+        <li><a href="#about" class="hover:text-blue-400 transition">Tentang</a></li>
+        <li><a href="#skills" class="hover:text-blue-400 transition">Skill</a></li>
+        <li><a href="#internship" class="hover:text-blue-400 transition">PKL</a></li>
+        <li><a href="#projects" class="hover:text-blue-400 transition">Proyek</a></li>
+        <li><a href="#contact" class="hover:text-blue-400 transition">Kontak</a></li>
+      </ul>
+      <!-- Hamburger -->
+      <div class="md:hidden flex items-center">
+        <button id="menuBtn" class="text-white focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/>
+          </svg>
+        </button>
+      </div>
+      <!-- Music Button -->
+      <button id="musicBtn" class="ml-4 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-blue-500 hover:to-purple-500 transition text-sm font-semibold shadow-lg">
+        🎵 Play Music
+      </button>
+    </nav>
+    <!-- Mobile Menu -->
+    <ul id="mobileMenu" class="md:hidden hidden flex-col space-y-4 font-medium bg-gray-900/70 backdrop-blur-md p-4">
+      <li><a href="#home" class="hover:text-blue-400 transition block">Beranda</a></li>
+      <li><a href="#about" class="hover:text-blue-400 transition block">Tentang</a></li>
+      <li><a href="#skills" class="hover:text-blue-400 transition block">Skill</a></li>
+      <li><a href="#internship" class="hover:text-blue-400 transition block">PKL</a></li>
+      <li><a href="#projects" class="hover:text-blue-400 transition block">Proyek</a></li>
+      <li><a href="#contact" class="hover:text-blue-400 transition block">Kontak</a></li>
+    </ul>
+  </header>
+
+ <!-- Hero -->
+<section id="home" class="min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-8 relative">
+  <div data-aos="zoom-in">
+    <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-500 bg-clip-text text-transparent drop-shadow-lg">
+      Halo, Saya Zayqila Febrianti
+    </h2>
+    <p class="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl text-gray-300">Web Developer | UI/UX Designer</p>
+
+    <!-- Ikon Media Sosial di atas tombol -->
+    <div class="mt-6 flex justify-center space-x-6 text-2xl text-gray-300">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/zayqila" target="_blank" class="hover:text-pink-500 transition">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <!-- Instagram -->
+      <a href="https://wa.me/6287875470764" target="_blank" class="hover:text-pink-500 transition">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@febriantisaja4" target="_blank" class="hover:text-black transition">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+    </div>
+
+    <a href="#projects" class="mt-6 sm:mt-8 inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-purple-600 hover:to-blue-500 px-6 sm:px-8 py-2 sm:py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105">
+      🚀 Jelajahi Proyek
+    </a>
+  </div>
+</section>
+
+
+
+  <!-- Tentang -->
+<section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-16 sm:py-24">
+  <h3 class="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16" data-aos="fade-up">Tentang Saya</h3>
+  
+  <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+    
+   <!-- Foto Kotak Polos -->
+<div class="w-48 h-48 sm:w-64 sm:h-64 mx-auto md:mx-0">
+  <!-- Gambar Profil -->
+  <img src="./asset/image/profil (2).jpeg" alt="Profil"
+       class="w-full h-full object-cover rounded-none">
+</div>
+
+    <!-- Deskripsi -->
+    <div class="flex-1 text-center md:text-left" data-aos="fade-left">
+      <p class="text-lg sm:text-xl leading-relaxed mb-4">
+        Halo 👋, saya <span class="font-bold text-blue-400">Zayqila Febrianti</span>, seorang <span class="font-semibold text-cyan-300">Web Developer & UI/UX Designer</span> yang bersemangat menciptakan pengalaman digital yang modern, interaktif, dan responsif.
+      </p>
+      <p class="text-base sm:text-lg leading-relaxed mb-4">
+        Dengan pengalaman dalam mengembangkan berbagai proyek web, saya selalu mengutamakan kombinasi antara desain yang menarik dan fungsi yang optimal. Saya terbiasa bekerja dengan teknologi seperti HTML, CSS, JavaScript, PHP, dan framework modern lainnya.
+      </p>
+      <p class="text-base sm:text-lg leading-relaxed">
+        Saya percaya bahwa sebuah website bukan hanya tentang tampilan, tetapi juga tentang pengalaman pengguna. Setiap proyek yang saya kerjakan selalu saya sesuaikan agar mudah digunakan, responsif, dan menyenangkan bagi pengunjung.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Skill -->
+  <section id="skills" class="py-24 bg-gray-950/80">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16" data-aos="fade-up">Keahlian Saya</h3>
+    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12 px-4 sm:px-6 md:px-8">
+      <!-- Frontend -->
+      <div class="glass rounded-2xl p-6 shadow-lg" data-aos="fade-right">
+        <h4 class="text-xl font-bold mb-6 text-blue-400">Frontend Development</h4>
+        <div class="mb-4">
+          <p class="text-gray-300 mb-1">HTML & CSS</p>
+          <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-3 w-[95%] animate-[progress_2s_ease-in-out]"></div>
+          </div>
+        </div>
+        <div class="mb-4">
+          <p class="text-gray-300 mb-1">JavaScript</p>
+          <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+            <div class="bg-gradient-to-r from-yellow-400 to-orange-500 h-3 w-[85%] animate-[progress_2s_ease-in-out]"></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-gray-300 mb-1">React / Vue</p>
+          <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+            <div class="bg-gradient-to-r from-purple-500 to-pink-400 h-3 w-[80%] animate-[progress_2s_ease-in-out]"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Backend -->
+      <div class="glass rounded-2xl p-6 shadow-lg" data-aos="fade-left">
+        <h4 class="text-xl font-bold mb-6 text-purple-400">Backend & Tools</h4>
+        <div class="mb-4">
+          <p class="text-gray-300 mb-1">PHP / Laravel</p>
+          <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+            <div class="bg-gradient-to-r from-purple-500 to-indigo-400 h-3 w-[90%] animate-[progress_2s_ease-in-out]"></div>
+          </div>
+        </div>
+        <div class="mb-4">
+          <p class="text-gray-300 mb-1">Node.js / Express</p>
+          <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+            <div class="bg-gradient-to-r from-green-400 to-teal-500 h-3 w-[75%] animate-[progress_2s_ease-in-out]"></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-gray-300 mb-1">Database (MySQL / MongoDB)</p>
+          <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+            <div class="bg-gradient-to-r from-pink-400 to-red-500 h-3 w-[85%] animate-[progress_2s_ease-in-out]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PKL -->
+  <section id="internship" class="py-24 bg-gray-900/70">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16" data-aos="fade-up">Pengalaman</h3>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 px-4 sm:px-6 md:px-8">
+      <div class="glass rounded-2xl shadow-lg p-6 sm:p-8 hover:shadow-blue-500/30 transition transform hover:scale-105" data-aos="fade-right">
+        <h4 class="text-2xl font-bold text-blue-400 mb-4">UPTD PUSKESMAS KALIBARU</h4>
+        <p class="text-gray-300 mb-4">Selama 3 bulan, saya bertugas mengembangkan <span class="font-semibold text-blue-300">website internal puskesmas</span>, memperbaiki bug, serta optimasi performa.</p>
+        <ul class="list-disc list-inside text-gray-400 space-y-2">
+          <li>Membuat modul absensi online berbasis PHP & MySQL</li>
+          <li>Mengimplementasikan desain UI/UX dengan Tailwind CSS</li>
+          <li>Berkoordinasi dengan tim IT dalam penyelesaian proyek</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl shadow-lg p-6 sm:p-8 hover:shadow-purple-500/30 transition transform hover:scale-105" data-aos="fade-left">
+        <h4 class="text-2xl font-bold text-purple-400 mb-4">SMKS Jakarta 1</h4>
+        <p class="text-gray-300 mb-4">Selama menempuh pendidikan di <span class="font-semibold text-purple-300">SMKS Jakarta 1</span>, saya aktif mengerjakan beberapa proyek pengembangan web.</p>
+        <ul class="list-disc list-inside text-gray-400 space-y-2">
+          <li>Membangun sistem manajemen laundry online dengan PHP & MySQL</li>
+          <li>Mengembangkan website toko online dengan Laravel & Tailwind CSS</li>
+          <li>Membuat aplikasi dompet digital (Digital Wallet) berbasis PHP & Python</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyek -->
+<section id="projects" class="py-24 bg-gray-900/60">
+  <h3 class="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16" data-aos="fade-up">Proyek Saya</h3>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-12 max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+
+    <div class="glass rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition hover:shadow-blue-500/30" data-aos="flip-left">
+      <img src="./asset/image/ecommerce-website.jpg" class="w-full">
+      <div class="p-4 sm:p-6">
+        <h4 class="text-xl font-bold text-blue-400">E-commerce</h4>
+        <p class="text-gray-300 text-sm sm:text-base">Kami menghadirkan website E-Commerce modern yang dirancang untuk meningkatkan penjualan dan memberikan pengalaman belanja online yang menyenangkan.</p>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition hover:shadow-purple-500/30" data-aos="flip-left" data-aos-delay="100">
+      <img src="./asset/image/admin_dashboard.jpg" class="w-full">
+      <div class="p-4 sm:p-6">
+        <h4 class="text-xl font-bold text-purple-400">Dashboard Admin</h4>
+        <p class="text-gray-300 text-sm sm:text-base">Membangun panel admin yang user-friendly dan fungsional, memudahkan monitoring transaksi, manajemen pengguna, dan analisis statistik secara real-time.</p>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition hover:shadow-cyan-500/30" data-aos="flip-left" data-aos-delay="200">
+      <img src="./asset/image/laundry.jpg" class="w-full">
+      <div class="p-4 sm:p-6">
+        <h4 class="text-xl font-bold text-cyan-300">Website-Laundy Digital</h4>
+        <p class="text-gray-300 text-sm sm:text-base">Sistem online untuk layanan laundry modern, dilengkapi chart interaktif untuk memantau pesanan, pendapatan, dan performa operasional secara visual.</p>
+      </div>
+    </div>
+
+    <!-- Proyek 4 -->
+    <div class="glass rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition hover:shadow-pink-500/30" data-aos="flip-left" data-aos-delay="300">
+      <img src="./asset/image/e-wallet.png" class="w-full">
+      <div class="p-4 sm:p-6">
+        <h4 class="text-xl font-bold text-pink-400">Website E-wallet</h4>
+        <p class="text-gray-300 text-sm sm:text-base">Menciptakan sistem pembayaran digital yang aman, cepat, dan intuitif, lengkap dengan top-up, transfer saldo, dan riwayat transaksi. Desain responsif dengan dashboard interaktif memastikan pengguna nyaman mengakses dari desktop maupun mobile.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Kontak -->
+<section id="contact" class="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-16 sm:py-24 text-center">
+  <h3 class="text-3xl sm:text-4xl font-bold mb-6 sm:mb-8" data-aos="fade-up">Kontak Saya</h3>
+  <p class="mb-4 text-gray-300 text-base sm:text-lg" data-aos="fade-up" data-aos-delay="50">
+    Tertarik bekerja sama? Silakan hubungi saya via WhatsApp atau kunjungi alamat saya.
+  </p>
+  <p class="mb-6 text-gray-300 text-base sm:text-lg" data-aos="fade-up" data-aos-delay="100">
+    📍 Alamat: Jl. Bintara NO 9, Bekasi Barat,Indonesia
+  </p>
+  <a href="https://wa.me/6287875470764" target="_blank" 
+     class="bg-gradient-to-r from-green-400 to-green-600 hover:from-green-600 hover:to-green-400 px-6 sm:px-10 py-2 sm:py-4 rounded-full font-bold shadow-lg transition transform hover:scale-110 inline-block"
+     data-aos="zoom-in">
+    💬 Hubungi via WhatsApp
+  </a>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-400 py-6 sm:py-8 text-center border-t border-gray-800">
+    <p>&copy; 2025 Zayqila Febrianti — Dibuat dengan ❤️</p>
+  </footer>
+
+  <!-- Script AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 1200, once: true });</script>
+
+  <!-- Script Partikel -->
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles;
+    function init(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      particles = [];
+      for(let i=0;i<120;i++){
+        particles.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2+1, dx:(Math.random()-0.5)*0.5, dy:(Math.random()-0.5)*0.5});
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = "#fff";
+      for(let p of particles){
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+        p.x+=p.dx; p.y+=p.dy;
+        if(p.x<0||p.x>w) p.dx*=-1;
+        if(p.y<0||p.y>h) p.dy*=-1;
+      }
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', init);
+    init(); draw();
+  </script>
+
+  <!-- Audio Musik & Mobile Menu -->
+  <script>
+    const musicBtn = document.getElementById("musicBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    let isPlaying = false;
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.innerText = "🎵 Play Music";
+      } else {
+        bgMusic.play();
+        musicBtn.innerText = "⏸️ Pause Music";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+
+</body>
+</html>
